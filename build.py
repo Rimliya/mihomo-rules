@@ -161,17 +161,18 @@ def build(temp, core, inputs):
                 nets = [ipaddress.ip_network(item) for item in items]
                 return [n for ver in (4,6) for n in ipaddress.collapse_addresses(net for net in nets if net.version==ver)]
             check(normalize(values)==normalize(after), "network mismatch: "+name)
-        register(name,len(after),kind)
+        register(name,len(after),kind,len(values))
 
-    def register(name,count,kind):
+    def register(name,count,kind,input_count=None):
         data=(out/name).read_bytes()
         check(count>0, "empty ruleset")
-        manifest["outputs"][name]={"count":count,"behavior":kind,"bytes":len(data),"sha256":digest(data)}
+        manifest["outputs"][name]={"count":count,"input_count":input_count if input_count is not None else count,
+                                    "behavior":kind,"bytes":len(data),"sha256":digest(data)}
         print(name,count,len(data),digest(data)[:12])
 
     def classical(name,items):
         (out/name).write_bytes(payload(items).encode())
-        register(name,len(set(items)),"classical")
+        register(name,len(set(items)),"classical",len(items))
 
     for name,url in SOURCES.items():
         raw=(inputs/name).read_bytes() if inputs else fetch(url)

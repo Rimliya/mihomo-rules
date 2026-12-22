@@ -43,6 +43,8 @@ rules:
 
 任一输入下载失败、必要分组消失、格式不兼容或条目数异常，构建就会停止。每个 MRS 都反向导出，按域名大小写、后缀覆盖和网段合并后的语义比对。匹配重复项时，导出后的数量可能小于输入量。所有结果通过后才会提交，具体数目和 SHA-256 见 [manifest.json](manifest.json)。出现上游误判时，可以把订阅地址中的 `main` 替换成已验证的历史提交 SHA。
 
+清单中 `input_count` 表示送入编译器的条目数，`count` 表示还原后的条目数。例如，同一域名同时有精确匹配和后缀匹配时，导出的后缀匹配已覆盖精确项。连续 IP 会合并成等价网段。
+
 ## 来源及许可
 
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 的 reject 和 lancidr，按 [GPL-3.0](licenses/GPL-3.0.txt) 转换。

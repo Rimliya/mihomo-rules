@@ -1,6 +1,5 @@
 import unittest
 import json
-import tempfile
 import hashlib
 from pathlib import Path
 import build
@@ -18,7 +17,14 @@ class Rules(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(content).hexdigest(),data["sha256"])
                 if name.endswith(".mrs"):
                     self.assertTrue(content.startswith(b"\x28\xb5\x2f\xfd"))
-        self.assertEqual(m["sources"]["awa.yaml"]["count"],len(build.entries((ROOT/"sources/awa.yaml").read_text("utf-8"))))
+        expected=len(build.entries((ROOT/"sources/awa.yaml").read_text("utf-8")))
+        self.assertEqual(m["sources"]["awa.yaml"]["count"],expected)
+        if "input_count" in m["outputs"]["awa-domain.mrs"]:
+            self.assertEqual(expected,sum(m["outputs"][key]["input_count"]
+                                          for key in ("awa-domain.mrs","awa-other.yaml")))
+            for info in m["outputs"].values():
+                self.assertGreaterEqual(info["input_count"],info["count"])
+                self.assertGreater(info["count"],0)
 
     def test_scope_and_order(self):
         raw=(ROOT/"sources/social.yaml").read_text("utf-8")
