@@ -1,0 +1,86 @@
+{
+  "mihomo": "v1.19.35",
+  "outputs": {
+    "awa-domain.mrs": {
+      "behavior": "domain",
+      "bytes": 8568,
+      "count": 977,
+      "sha256": "f92274457f104ae14975da08fd1b72a943ef67619f99eee21bff8750d71e2b97"
+    },
+    "awa-other.yaml": {
+      "behavior": "classical",
+      "bytes": 726,
+      "count": 17,
+      "sha256": "27c0d286462cdc92a6fb8b4b6f5fed8b0e4528555095bd74a3bb6253f2805856"
+    },
+    "download.mrs": {
+      "behavior": "domain",
+      "bytes": 19560,
+      "count": 1971,
+      "sha256": "f2584f4d5a100aa7ec91478c33b2e682b3507835874fff820a557d8308248154"
+    },
+    "lancidr.mrs": {
+      "behavior": "ipcidr",
+      "bytes": 236,
+      "count": 28,
+      "sha256": "65027bee3076ec49024935c0eb9e4b85a447687db384d4b8d2763b6c2566ec1f"
+    },
+    "reject.mrs": {
+      "behavior": "domain",
+      "bytes": 2107227,
+      "count": 217549,
+      "sha256": "d120bad186974bd2c0600cb39aa4f4f18bc4cb3f105d4231effb3157c6ef16ae"
+    },
+    "social-direct.yaml": {
+      "behavior": "classical",
+      "bytes": 289,
+      "count": 8,
+      "sha256": "99b3fdbceef131a684cfe15df29946de6aef8be1f092ca92857c8a6f7886cdad"
+    },
+    "social-ip.mrs": {
+      "behavior": "ipcidr",
+      "bytes": 219,
+      "count": 52,
+      "sha256": "f9a45069e72e9ced7d8e4313d39fe8078b1eb9657218fc5bccae165194ac0ece"
+    },
+    "social-proxy.yaml": {
+      "behavior": "classical",
+      "bytes": 2727,
+      "count": 39,
+      "sha256": "3de16406812293d8c9672d7d9a9f66d6b009f8b101f125f7975ddfae3693887a"
+    },
+    "social-reject.yaml": {
+      "behavior": "classical",
+      "bytes": 722,
+      "count": 17,
+      "sha256": "26dabf2473a3a5362b5318081f9768a699a25cdebc745940529201aa02c3e84a"
+    }
+  },
+  "sources": {
+    "awa.yaml": {
+      "count": 997,
+      "sha256": "eadaa338c709ccc89ede120e36fd330a4f8cc9f4e1ac3f3a4dd981159fdbff52",
+      "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml"
+    },
+    "download.txt": {
+      "count": 1971,
+      "sha256": "a67a03ec94e8efd25e8bbfd4d133192f639a852a4a7c24c20f91b95ffb8ec8d3",
+      "url": "https://ruleset.skk.moe/Clash/domainset/download.txt"
+    },
+    "lancidr.yaml": {
+      "count": 28,
+      "sha256": "a5e833af11e66049c1b1e06dbb47aa3e02df2cea7fcdebf46b59fefb6087525a",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
+    },
+    "reject.yaml": {
+      "count": 217549,
+      "sha256": "f5f57dfa0011d44a54aaa4a71faeb66e44d1b0f39d99599153c5aad4f1f28495",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
+    },
+    "social.yaml": {
+      "count": 139,
+      "sha256": "4e450395b5bb3eaff57a9f8c45b2d603bd88f1cbb94d45b405462dd0dd6a57da",
+      "url": "https://raw.githubusercontent.com/SunsetMkt/anti-ip-attribution/main/rules.yaml"
+    }
+  }
+}

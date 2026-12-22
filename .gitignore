@@ -1,0 +1,19 @@
+# Only code, licenses and public inputs/outputs belong here.
+/*
+!/.gitattributes
+!/.gitignore
+!/.github/
+!/README.md
+!/build.py
+!/test_rules.py
+!/manifest.json
+!/licenses/
+!/rules/
+!/sources/
+**/Meta_Geox_Profile*.yaml
+**/proxy_provider/
+**/config.yaml
+**/.env
+**/*.key
+**/*.pem
+**/__pycache__/

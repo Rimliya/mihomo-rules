@@ -1,0 +1,46 @@
+name: Refresh Mihomo rules
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit verified changes to main'
+        type: boolean
+        required: true
+        default: true
+  # Optional daily refresh at 06:23 UTC+8
+  # schedule:
+  #   - cron: '23 22 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and check upstream data
+        run: |
+          set -euo pipefail
+          python3 build.py
+          python3 -m unittest -v
+          git diff --stat -- rules sources manifest.json
+      - name: Publish verified changes
+        if: github.event_name == 'schedule' || inputs.publish
+        run: |
+          set -euo pipefail
+          git add -- rules sources manifest.json
+          if git diff --cached --quiet; then
+            echo 'All rules are up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh upstream rules and verified MRS files'
+          git push origin HEAD:main
