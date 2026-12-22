@@ -39,7 +39,9 @@ rules:
 
 在 Windows x64 或 Linux x64 下使用 Python 3.11 以上版本。运行 `python build.py` 拉取公开数据，或者运行 `python build.py --input-dir sources` 使用仓库快照复现。首次运行会下载指定版本的 Mihomo 并验证 SHA-256，也可用 `--archive` 指定对应的官方压缩包。运行 `python -m unittest -v` 验证来源范围、规则边界和文件摘要。
 
-在 Actions 中选择 **Refresh Mihomo rules** 并使用 **Run workflow**。取消勾选发布选项时只校验，勾选后只有内容变化才会提交。每日运行的可选时间为北京时间 06:23，定时配置示例位于 [refresh.yml](.github/workflows/refresh.yml)。
+[Refresh Mihomo rules](.github/workflows/refresh.yml) 每天北京时间 **06:23**（前一天 UTC 22:23）自动检查上游。校验通过且内容有变化时，工作流会提交到 `main`。GitHub Actions 排队可能导致实际启动时间稍晚。
+
+也可以在 Actions 中选择 **Refresh Mihomo rules** 并点击 **Run workflow**。取消勾选发布选项时只校验。
 
 任一输入下载失败、必要分组消失、格式不兼容或条目数异常，构建就会停止。每个 MRS 都反向导出，按域名大小写、后缀覆盖和网段合并后的语义比对。匹配重复项时，导出后的数量可能小于输入量。所有结果通过后才会提交，具体数目和 SHA-256 见 [manifest.json](manifest.json)。出现上游误判时，可以把订阅地址中的 `main` 替换成已验证的历史提交 SHA。
 
