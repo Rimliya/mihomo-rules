@@ -56,10 +56,14 @@ def validate(core, rules, outputs, asn=None):
                 invalid.add(name)
         logs=(work/"smoke.log").read_text(encoding="utf8",errors="replace")
         for line in logs.splitlines():
+            # Linux processes SIGTERM via executor.Shutdown; Windows terminates directly.
+            if proc.returncode==0 and line.endswith('level=warning msg="Mihomo shutting down"'):
+                continue
             if any(tag in line.lower() for tag in ("level=error","level=warning","level=fatal")):
                 tagged={name for name in outputs if name in line}
                 if not tagged and not invalid:
-                    raise RuntimeError("Unexpected Mihomo warning or error, aborting publication")
+                    message=line.replace(token,"<redacted>")[:300]
+                    raise RuntimeError("Mihomo validation failed: "+message)
                 invalid.update(tagged)
         print(f"Mihomo loaded {len(outputs)-len(invalid)}/{len(outputs)} rule providers")
         return invalid
