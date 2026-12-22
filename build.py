@@ -1,4 +1,5 @@
 from pathlib import Path
+import http.client
 import json, hashlib, gzip, io, os, subprocess, re, ipaddress, sys, time, urllib.request, argparse, tempfile, shutil
 
 ROOT = Path(__file__).resolve().parent
@@ -29,7 +30,7 @@ def fetch(url, limit=18_000_000):
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent":"mihomo-rules-builder/1"})
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 check(r.url.startswith("https://"), "unexpected redirect")
                 data = r.read(limit + 1)
                 check(0 < len(data) <= limit, "invalid download size")
@@ -71,7 +72,7 @@ def entries(text, plain=False):
         if not plain:
             check(s.startswith("- "), "unsupported YAML layout")
             s = s[2:].split("#")[0].strip().strip("'\"")
-        check(re.fullmatch(r"[A-Za-z0-9_.,+:/\-]+",s), "unexpected rule syntax")
+        check(re.fullmatch(r"[A-Za-z0-9_.,+:/\-]+|PROCESS-NAME,[A-Za-z0-9_% .+\-]+",s), "unexpected rule syntax")
         values.append(s)
     return values
 
@@ -130,14 +131,97 @@ def social_rules(sections):
            "DOMAIN,api.xiaoheihe.cn"} <= set(proxy), "missing platform APIs")
     return direct,proxy,reject,cidrs
 
-def build(temp, core, inputs):
-    src = temp / "sources"
-    out = temp / "rules"
-    src.mkdir()
-    out.mkdir()
-    old = ROOT / "manifest.json"
+
+MIRRORS = json.loads((ROOT / "mirrors.json").read_bytes())
+GROUPS = {
+    "reject.yaml": ["reject.mrs"],
+    "awa.yaml": ["awa-domain.mrs", "awa-other.yaml"],
+    "download.txt": ["download.mrs"],
+    "lancidr.yaml": ["lancidr.mrs"],
+    "social.yaml": ["social-direct.yaml", "social-proxy.yaml", "social-reject.yaml", "social-ip.mrs"],
+    **{name:[name] for name in MIRRORS}
+}
+OWNERS = {item:key for key,names in GROUPS.items() for item in names}
+
+def mirror_rows(name, data, core, work, kind):
+    if name.endswith(".mrs"):
+        check(data.startswith(b"\x28\xb5\x2f\xfd"), "bad MRS header")
+        original = work / name
+        original.write_bytes(data)
+        dump = work / (name + ".txt")
+        convert(core, kind, "mrs", original, dump)
+        rows = dump.read_text("utf8").splitlines()
+        check(rows and all(row.strip() for row in rows), "invalid MRS")
+        if kind=="ipcidr":
+            for row in rows:
+                check(ipaddress.ip_network(row).prefixlen > 0, "default route")
+        else:
+            check(not any(x in rows for x in ("+.*", "+.", ".")), "global domain")
+            check(name=="fakeip-filter.mrs" or "*" not in rows, "unexpected wildcard")
+        return rows
+    text = data.decode("utf-8-sig")
+    check(not re.search(r"(?i)<\s*(html|!doctype|script|body|head)\b", text), "HTML response")
+    if name.endswith(".yaml"):
+        check(len(re.findall(r"(?m)^payload:\s*$",text)) == 1, "bad payload")
+    rows = entries(text, name.endswith(".txt"))
+    for row in rows:
+        if kind == "domain":
+            check(re.fullmatch(r"(?:\+\.)?[\w.-]+\.[\w-]+", row), "bad domain")
+            continue
+        op, value, *options = row.split(",")
+        check(value and op in {"DOMAIN","DOMAIN-SUFFIX","DOMAIN-KEYWORD","PROCESS-NAME","IP-CIDR",
+                                "IP-CIDR6","IP-ASN"} and options in ([],["no-resolve"]), "bad rule")
+        if op in ("IP-CIDR","IP-CIDR6"):
+            check(ipaddress.ip_network(value).prefixlen > 0, "default route")
+        if op=="IP-ASN":
+            check(value.isdecimal() and 0<int(value)<2**32, "bad ASN")
+        if op in ("DOMAIN","DOMAIN-SUFFIX"):
+            check("." in value.strip("."), "overbroad domain")
+    return rows
+
+def checked_snapshot(path, expected):
+    content=path.read_bytes()
+    check(digest(content)==expected,"corrupt fallback: "+path.name)
+    return content
+
+def stage_previous(name, root, old, staged, manifest):
+    if name in SOURCES:
+        desc=old["sources"][name]
+        (staged/"sources"/name).write_bytes(checked_snapshot(root/"sources"/name,desc["sha256"]))
+        manifest["sources"][name]=desc
+    for filename in GROUPS[name]:
+        desc=old["outputs"][filename]
+        data=checked_snapshot(root/"rules"/filename,desc["sha256"])
+        (staged/"rules"/filename).write_bytes(data)
+        if "readable_sha256" in desc:
+            path=Path("readable")/(filename+".txt")
+            (staged/path).write_bytes(checked_snapshot(root/path,desc["readable_sha256"]))
+        manifest["outputs"][filename]=desc
+
+def obtain(name, inputs, root):
+    if inputs:
+        if name in MIRRORS:
+            path=inputs/name
+            if not path.exists() and inputs.resolve()==(root/"sources").resolve():
+                path=root/"rules"/name
+            return path.read_bytes()
+        return (inputs/name).read_bytes()
+    url = SOURCES[name] if name in SOURCES else MIRRORS[name]["url"]
+    return fetch(url,18_000_000 if name=="reject.yaml" else 3_000_000)
+
+def build(temp, core, inputs, root=ROOT, verify=False, asn=None):
+    src, out, readable = (temp/d for d in ("sources","rules","readable"))
+    for target in (src,out,readable):
+        target.mkdir()
+    old = root / "manifest.json"
     last = json.loads(old.read_bytes()) if old.exists() else {}
     manifest = {"mihomo":VERSION,"sources":{},"outputs":{}}
+    stale = set()
+    def fallback(name, why):
+        check(name not in stale, "invalid previous rules: "+name)
+        stage_previous(name,root,last,temp,manifest)
+        stale.add(name)
+        print(f"::warning::Retained last verified files for {name} ({why})")
     def save_input(name, data, count):
         lo,hi = LIMITS[name]
         previous = last.get("sources",{}).get(name,{}).get("count",count)
@@ -174,8 +258,25 @@ def build(temp, core, inputs):
         (out/name).write_bytes(payload(items).encode())
         register(name,len(set(items)),"classical",len(items))
 
-    for name,url in SOURCES.items():
-        raw=(inputs/name).read_bytes() if inputs else fetch(url)
+
+    def compile_source(name,raw):
+        if name in MIRRORS:
+            info=MIRRORS[name]
+            kind=info["behavior"]
+            values=mirror_rows(name,raw,core,temp,kind)
+            count=len(values)
+            previous=last.get("outputs",{}).get(name,{}).get("count",info["baseline"])
+            margin=max(1,previous//4)
+            check(count>0 and abs(count-previous)<=margin, "unexpected mirror count")
+            (out/name).write_bytes(raw)
+            register(name,count,kind)
+            entry=manifest["outputs"][name]
+            entry["url"]=info["url"]
+            if name.endswith(".mrs"):
+                text=(temp/(name+".txt")).read_bytes()
+                (readable/(name+".txt")).write_bytes(text)
+                entry["readable_sha256"]=digest(text)
+            return
         text=raw.decode("utf-8-sig")
         if name=="social.yaml":
             sections=select_social(text)
@@ -188,7 +289,7 @@ def build(temp, core, inputs):
             f=temp/"social-cidrs.txt"
             f.write_bytes(("\n".join(cidrs)+"\n").encode())
             mrs("social-ip.mrs","ipcidr","text",f,cidrs)
-            continue
+            return
         plain=name.endswith(".txt")
         values=entries(text,plain)
         save_input(name,raw,len(values))
@@ -214,20 +315,50 @@ def build(temp, core, inputs):
         else:
             mrs(Path(name).stem+".mrs","ipcidr" if name=="lancidr.yaml" else "domain",
                 "text" if plain else "yaml",src/name,values)
-    check(len(manifest["outputs"])==9,"output set mismatch")
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        jobs={key:pool.submit(obtain,key,inputs,root) for key in GROUPS}
+        for name,job in jobs.items():
+            try:
+                compile_source(name,job.result())
+                check(set(GROUPS[name])<=manifest["outputs"].keys(),"missing output")
+            except (ValueError,OSError,EOFError,TimeoutError,subprocess.TimeoutExpired, http.client.HTTPException) as error:
+                if inputs:
+                    raise
+                fallback(name,type(error).__name__)
+    check(len(OWNERS)==28 and set(manifest["outputs"])==set(OWNERS),"output set mismatch")
+    if verify:
+        from verify_core import validate
+        rejected=validate(core,out,manifest["outputs"],asn)
+        if rejected:
+            if inputs:
+                raise ValueError("offline core verification failed")
+            for key in sorted({OWNERS[n] for n in rejected}):
+                fallback(key,"Mihomo validation")
+            check(not validate(core,out,manifest["outputs"],asn),"fallback rejected by Mihomo")
+    check(len(stale)<len(GROUPS),"all upstreams unavailable")
     data=(json.dumps(manifest,indent=2,sort_keys=True,ensure_ascii=False)+"\n").encode()
-    for folder in (src,out):
-        target=ROOT/folder.name
+    for folder in (src,out,readable):
+        target=root/folder.name
         target.mkdir(exist_ok=True)
         for item in folder.iterdir():
             shutil.copyfile(item,target/item.name)
-    (ROOT/"manifest.json").write_bytes(data)
+    (root/"manifest.json").write_bytes(data)
+    summary=f"{len(GROUPS)-len(stale)}/{len(GROUPS)} sources refreshed, 28 outputs. Retained previous: {', '.join(sorted(stale)) or 'none'}."
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY") and root==ROOT:
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf8") as fd:
+            fd.write(summary+"\n")
+    return stale
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--input-dir",type=Path,help="use local snapshots instead of the network")
     parser.add_argument("--archive",type=Path,help="use a locally cached official release")
+    parser.add_argument("--verify",action="store_true",help="run isolated Mihomo smoke test")
+    parser.add_argument("--asn",type=Path,help="local ASN.mmdb for offline validation")
     args=parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        build(root,get_core(root,args.archive),args.input_dir)
+        build(root,get_core(root,args.archive),args.input_dir,verify=args.verify,asn=args.asn)

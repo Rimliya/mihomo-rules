@@ -1,6 +1,39 @@
 {
   "mihomo": "v1.19.35",
   "outputs": {
+    "115.yaml": {
+      "behavior": "classical",
+      "bytes": 470,
+      "count": 10,
+      "input_count": 10,
+      "sha256": "b39b974229ee8385d1fff71ee5a516700faf349348cfc8a7473dc4eabad00c42",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/115/115.yaml"
+    },
+    "ai.txt": {
+      "behavior": "classical",
+      "bytes": 2154,
+      "count": 59,
+      "input_count": 59,
+      "sha256": "9709ac80a9d44ca5d91fca8aa988977d8c166f4cc8f817f14a3545b6a78ea8b6",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/ai.txt"
+    },
+    "anthropic.mrs": {
+      "behavior": "domain",
+      "bytes": 356,
+      "count": 21,
+      "input_count": 21,
+      "readable_sha256": "81f3df5978e69cef1a6a68bf282c48f2a044b69589e82e160c2eb5b5cfc1ba67",
+      "sha256": "fd237979b2ee3132ce2003fdca9331e2abcdbfed52d1e6bbebfe06432182ffc6",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs"
+    },
+    "applications.yaml": {
+      "behavior": "classical",
+      "bytes": 2821,
+      "count": 98,
+      "input_count": 98,
+      "sha256": "33bc8f07bacf74082fcb5f361eded1f6f9d3abcedcbe37ada2eb2ab4ae031732",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt"
+    },
     "awa-domain.mrs": {
       "behavior": "domain",
       "bytes": 8568,
@@ -15,6 +48,40 @@
       "input_count": 17,
       "sha256": "27c0d286462cdc92a6fb8b4b6f5fed8b0e4528555095bd74a3bb6253f2805856"
     },
+    "claude-bm7.yaml": {
+      "behavior": "classical",
+      "bytes": 265,
+      "count": 3,
+      "input_count": 3,
+      "sha256": "ef21df39005b17dbd84aa65a47162b36fb5e72754cd32384146474ed488df482",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml"
+    },
+    "cncidr.mrs": {
+      "behavior": "ipcidr",
+      "bytes": 24709,
+      "count": 5427,
+      "input_count": 5427,
+      "readable_sha256": "ab01c19a9e27616dd9ce8695e19718b97f3d6b83f81d1f7c8a932b124db3a9e9",
+      "sha256": "706d82a92fd37f7c6e1983362ae27970aa8badf4ca9ee4b05d895ffa8fe72feb",
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/mrs/cn.mrs"
+    },
+    "copilot.yaml": {
+      "behavior": "domain",
+      "bytes": 1509,
+      "count": 16,
+      "input_count": 16,
+      "sha256": "8cd9158239f30782fe18b98967067a54c3016abbf34bd75a7840dc6f5bbd8e7e",
+      "url": "https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/master/Copilot/Copilot_Domain.yaml"
+    },
+    "direct-666os.mrs": {
+      "behavior": "domain",
+      "bytes": 510,
+      "count": 33,
+      "input_count": 33,
+      "readable_sha256": "dd6f03fc82c7270da78c5ddc77c0d897165f4efb5191bb45839b0b690fd8701b",
+      "sha256": "705afb7af8cee7b504e97af75c56e6e3c63cbf4e38b7a1c6c71e76a371c82257",
+      "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/Direct.mrs"
+    },
     "download.mrs": {
       "behavior": "domain",
       "bytes": 19560,
@@ -22,12 +89,82 @@
       "input_count": 1971,
       "sha256": "f2584f4d5a100aa7ec91478c33b2e682b3507835874fff820a557d8308248154"
     },
+    "ehgallery.yaml": {
+      "behavior": "classical",
+      "bytes": 392,
+      "count": 7,
+      "input_count": 7,
+      "sha256": "6ebd7a002ca5224e24fcebe541cc442accd06481d4335a3a10fecc3cb05ef104",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EHGallery/EHGallery.yaml"
+    },
+    "epic.yaml": {
+      "behavior": "classical",
+      "bytes": 657,
+      "count": 15,
+      "input_count": 15,
+      "sha256": "b60fdc6980e4ec4496b8d6cffce8c2270c5d5d5dfe9688538160593444fbd189",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml"
+    },
+    "fakeip-filter.mrs": {
+      "behavior": "domain",
+      "bytes": 1274,
+      "count": 140,
+      "input_count": 140,
+      "readable_sha256": "a5d67f41d4c686e23306ffc3e8bb2d1444980d4f6ab568a5dc8798f56c7142ea",
+      "sha256": "93f6818adf9f4ff62c5b8b3b0a51f6534841394d1b6eafba32bc2c5222200fa2",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/fake-ip-filter.mrs"
+    },
+    "geolocation-not-cn.mrs": {
+      "behavior": "domain",
+      "bytes": 195146,
+      "count": 26855,
+      "input_count": 26855,
+      "readable_sha256": "d023f4964cc2f3f0174fd04cb604a4168d7162f0cea59ae59c1fc15793e6f074",
+      "sha256": "339628cda651cae927d700c6318ba11bcc170069bb5ddab396cea30538afbee1",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
+    },
     "lancidr.mrs": {
       "behavior": "ipcidr",
       "bytes": 236,
       "count": 28,
       "input_count": 28,
       "sha256": "65027bee3076ec49024935c0eb9e4b85a447687db384d4b8d2763b6c2566ec1f"
+    },
+    "onedrive.mrs": {
+      "behavior": "domain",
+      "bytes": 288,
+      "count": 16,
+      "input_count": 16,
+      "readable_sha256": "de8ef5f3cc7d3dbd20c1de1a1b2dc9dee38477c44dba98b931caccc749f797ab",
+      "sha256": "0ecdba8f4bfa5161df4d0923ddba160ce6e85fc0c8cfa0ac5b9bac27384ac8bc",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/onedrive.mrs"
+    },
+    "private-666os.mrs": {
+      "behavior": "domain",
+      "bytes": 1351,
+      "count": 230,
+      "input_count": 230,
+      "readable_sha256": "7076aaec74656ff1fab27feeb98173fe63df36b6324296fd9e9ae0c17826b040",
+      "sha256": "8570417f3318216dadb817cf67f337c94c4b77706e69d66c69189169da0809a6",
+      "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/Private.mrs"
+    },
+    "private-domain.mrs": {
+      "behavior": "domain",
+      "bytes": 781,
+      "count": 132,
+      "input_count": 132,
+      "readable_sha256": "349c71a64d99a843130019bf80366f3708d5c5b4a83da21b348c7dcd148c50da",
+      "sha256": "df452ab1bfb572f366f00001fa4525f16f137dc670aed2c60af0100dc397d3ec",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/private.mrs"
+    },
+    "proxy-domain.mrs": {
+      "behavior": "domain",
+      "bytes": 194663,
+      "count": 26806,
+      "input_count": 26806,
+      "readable_sha256": "8b27d1cd34c2be8cc16bcb5dfcd464d3566d2a7eec7546d4d610187d9df90952",
+      "sha256": "99cf2b788378d65bfeb44caecde51e3d76a68fe3c9b756b57675f263eb058d52",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/proxy.mrs"
     },
     "reject.mrs": {
       "behavior": "domain",
@@ -63,6 +200,30 @@
       "count": 17,
       "input_count": 17,
       "sha256": "26dabf2473a3a5362b5318081f9768a699a25cdebc745940529201aa02c3e84a"
+    },
+    "steam.yaml": {
+      "behavior": "classical",
+      "bytes": 2724,
+      "count": 69,
+      "input_count": 69,
+      "sha256": "5b5096fafff8bc3c77560590d095ebfccefe708d47ea04fc36d1b052a7e4dd5f",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml"
+    },
+    "steamcn.yaml": {
+      "behavior": "classical",
+      "bytes": 739,
+      "count": 17,
+      "input_count": 17,
+      "sha256": "9001a292467843777e7b97b7a78224da8a259f5e6fcb5d36e4413c28296875e4",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml"
+    },
+    "telegram.yaml": {
+      "behavior": "classical",
+      "bytes": 1590,
+      "count": 46,
+      "input_count": 46,
+      "sha256": "e78efc3f18069f1f1e3f88c15cd55f85424367b58ce8474af08c2fdf054704e0",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml"
     }
   },
   "sources": {

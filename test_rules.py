@@ -3,10 +3,62 @@ import json
 import hashlib
 from pathlib import Path
 import build
+import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent
 
 class Rules(unittest.TestCase):
+    def test_provider_inventory(self):
+        meta=json.loads((ROOT/"manifest.json").read_bytes())
+        self.assertEqual(set(meta["outputs"]),set(build.OWNERS))
+        self.assertEqual(len(build.OWNERS),28)
+        self.assertEqual(sum(map(len,build.GROUPS.values())),28)
+        self.assertEqual(set(meta["sources"]),set(build.SOURCES))
+        for name,info in build.MIRRORS.items():
+            output=meta["outputs"][name]
+            self.assertEqual(info["behavior"],output["behavior"])
+            self.assertEqual(info["url"],output["url"])
+            if name.endswith(".mrs"):
+                dump=(ROOT/"readable"/(name+".txt")).read_bytes()
+                self.assertEqual(hashlib.sha256(dump).hexdigest(),output["readable_sha256"])
+                self.assertEqual(len(dump.splitlines()),output["count"])
+
+    def test_bad_downloads(self):
+        for data in (b"",b"<!DOCTYPE html>",b"payload:\n  - MATCH,Proxy",b"payload:\n  - IP-CIDR,0.0.0.0/0"):
+            with self.assertRaises(ValueError):
+                build.mirror_rows("steam.yaml",data,None,None,"classical")
+        with self.assertRaises(ValueError):
+            build.mirror_rows("cncidr.mrs",b"not an mrs",None,None,"ipcidr")
+
+    def test_isolated_fallback(self):
+        import shutil
+        def simulated(name,inputs,root):
+            if name=="social.yaml":
+                raise TimeoutError()
+            if name=="steam.yaml":
+                return b"payload:\n  - DOMAIN,lost.example\n"
+            if name=="ai.txt":
+                return b"<html>error</html>"
+            if name=="applications.yaml":
+                return (root/"rules"/name).read_bytes()+b"\n  - PROCESS-NAME,temp-fixture\n"
+            return b""
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)
+            for folder in ("rules","sources","readable"):
+                shutil.copytree(ROOT/folder,base/folder)
+            shutil.copyfile(ROOT/"manifest.json",base/"manifest.json")
+            stage=base/"stage"
+            stage.mkdir()
+            with patch.object(build,"obtain",simulated),patch("builtins.print"):
+                failures=build.build(stage,None,None,root=base)
+            self.assertEqual(failures,set(build.GROUPS)-{"applications.yaml"})
+            for filename in build.OWNERS:
+                same=(ROOT/"rules"/filename).read_bytes()==(base/"rules"/filename).read_bytes()
+                self.assertEqual(same,filename!="applications.yaml")
+            with self.assertRaises(ValueError):
+                build.checked_snapshot(base/"rules"/"steam.yaml","bad-hash")
+
     def test_output_hashes(self):
         m=json.loads((ROOT/"manifest.json").read_bytes())
         for folder in ("outputs","sources"):

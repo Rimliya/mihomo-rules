@@ -1,0 +1,97 @@
+{
+  "private-domain.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/private.mrs",
+    "baseline": 132
+  },
+  "proxy-domain.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/proxy.mrs",
+    "baseline": 26806
+  },
+  "telegram.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml",
+    "baseline": 46
+  },
+  "cncidr.mrs": {
+    "behavior": "ipcidr",
+    "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/mrs/cn.mrs",
+    "baseline": 5427
+  },
+  "applications.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/applications.txt",
+    "baseline": 98
+  },
+  "steam.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml",
+    "baseline": 69
+  },
+  "steamcn.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml",
+    "baseline": 17
+  },
+  "onedrive.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/onedrive.mrs",
+    "baseline": 16
+  },
+  "ehgallery.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EHGallery/EHGallery.yaml",
+    "baseline": 7
+  },
+  "epic.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml",
+    "baseline": 15
+  },
+  "115.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/115/115.yaml",
+    "baseline": 10
+  },
+  "ai.txt": {
+    "behavior": "classical",
+    "url": "https://ruleset.skk.moe/Clash/non_ip/ai.txt",
+    "baseline": 59
+  },
+  "copilot.yaml": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/Accademia/Additional_Rule_For_Clash/master/Copilot/Copilot_Domain.yaml",
+    "baseline": 16
+  },
+  "fakeip-filter.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/fake-ip-filter.mrs",
+    "baseline": 140
+  },
+  "direct-666os.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/Direct.mrs",
+    "baseline": 33
+  },
+  "private-666os.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/666OS/rules/release/mihomo/domain/Private.mrs",
+    "baseline": 230
+  },
+  "geolocation-not-cn.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs",
+    "baseline": 26855
+  },
+  "anthropic.mrs": {
+    "behavior": "domain",
+    "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs",
+    "baseline": 21
+  },
+  "claude-bm7.yaml": {
+    "behavior": "classical",
+    "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml",
+    "baseline": 3
+  }
+}

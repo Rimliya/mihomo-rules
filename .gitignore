@@ -7,6 +7,9 @@
 !/build.py
 !/test_rules.py
 !/manifest.json
+!/mirrors.json
+!/readable/
+!/verify_core.py
 !/licenses/
 !/rules/
 !/sources/

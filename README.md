@@ -4,6 +4,8 @@
 
 ## 订阅
 
+24 个上游输入生成 28 份订阅，包含 14 份 MRS、13 份 YAML、1 份 TXT。[完整清单](manifest.json) 列出文件大小、行为类型、条目数与 SHA-256。下表前 9 份由本仓库筛选或编译，其余 19 份按[来源映射](mirrors.json)保留原格式。原生 MRS 的可读导出见 [readable](readable/)。
+
 文件地址以 `https://raw.githubusercontent.com/Rimliya/mihomo-rules/main/rules/` 开头。下表顺序仅表示分组，具体匹配优先级由配置文件决定。
 
 | 文件 | behavior | format | 用途 |
@@ -17,6 +19,25 @@
 | [social-direct.yaml](rules/social-direct.yaml) | classical | yaml | 媒体 CDN 等直连例外 |
 | [social-proxy.yaml](rules/social-proxy.yaml) | classical | yaml | 社交平台接口域名 |
 | [social-ip.mrs](rules/social-ip.mrs) | ipcidr | mrs | 已知目标 IP 网段 |
+| [private-domain.mrs](rules/private-domain.mrs) | domain | mrs | 私有域名 |
+| [proxy-domain.mrs](rules/proxy-domain.mrs) | domain | mrs | 通用代理域名 |
+| [telegram.yaml](rules/telegram.yaml) | classical | yaml | Telegram |
+| [cncidr.mrs](rules/cncidr.mrs) | ipcidr | mrs | 中国大陆 IP |
+| [applications.yaml](rules/applications.yaml) | classical | yaml | 应用进程 |
+| [steam.yaml](rules/steam.yaml) | classical | yaml | Steam |
+| [steamcn.yaml](rules/steamcn.yaml) | classical | yaml | Steam 国内服务 |
+| [onedrive.mrs](rules/onedrive.mrs) | domain | mrs | OneDrive |
+| [ehgallery.yaml](rules/ehgallery.yaml) | classical | yaml | EHGallery |
+| [epic.yaml](rules/epic.yaml) | classical | yaml | Epic |
+| [115.yaml](rules/115.yaml) | classical | yaml | 115 云盘 |
+| [ai.txt](rules/ai.txt) | classical | text | AI 服务 |
+| [copilot.yaml](rules/copilot.yaml) | domain | yaml | Copilot |
+| [fakeip-filter.mrs](rules/fakeip-filter.mrs) | domain | mrs | Fake-IP 过滤 |
+| [direct-666os.mrs](rules/direct-666os.mrs) | domain | mrs | 直连域名 |
+| [private-666os.mrs](rules/private-666os.mrs) | domain | mrs | 私有网络 |
+| [geolocation-not-cn.mrs](rules/geolocation-not-cn.mrs) | domain | mrs | 非大陆域名 |
+| [anthropic.mrs](rules/anthropic.mrs) | domain | mrs | Anthropic |
+| [claude-bm7.yaml](rules/claude-bm7.yaml) | classical | yaml | Claude 补充规则 |
 
 ```yaml
 rule-providers:
@@ -43,7 +64,9 @@ rules:
 
 也可以在 Actions 中选择 **Refresh Mihomo rules** 并点击 **Run workflow**。取消勾选发布选项时只校验。
 
-任一输入下载失败、必要分组消失、格式不兼容或条目数异常，构建就会停止。每个 MRS 都反向导出，按域名大小写、后缀覆盖和网段合并后的语义比对。匹配重复项时，导出后的数量可能小于输入量。所有结果通过后才会提交，具体数目和 SHA-256 见 [manifest.json](manifest.json)。出现上游误判时，可以把订阅地址中的 `main` 替换成已验证的历史提交 SHA。
+在线更新按来源隔离。下载失败、空文件、网页响应、格式错误或数量异常时，工作流在摘要中标出异常来源，并校验上一版文件的摘要后整组沿用，其他来源仍可更新。一个来源的多份产物一起回退。全源失败、上一版损坏或最终校验失败时禁止发布。历史版本可将订阅地址中的 `main` 改为目标提交 SHA。
+
+Actions 使用 `python3 build.py --verify`，将 28 份规则作为本地文件交给临时 Mihomo 实例加载，检查条目与日志，不加载节点订阅。依赖公开的 ASN 数据库验证 Telegram 规则，可用 `--asn` 指定本地文件。离线复现时，`sources/` 提供转换输入，`rules/` 提供原样镜像文件，任何校验错误都会停止复现。
 
 清单中 `input_count` 表示送入编译器的条目数，`count` 表示还原后的条目数。例如，同一域名同时有精确匹配和后缀匹配时，导出的后缀匹配已覆盖精确项。连续 IP 会合并成等价网段。
 
@@ -52,5 +75,10 @@ rules:
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 的 reject 和 lancidr，按 [GPL-3.0](licenses/GPL-3.0.txt) 转换。
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 的 Clash Classical 版本，按 [GPL-3.0](licenses/GPL-3.0.txt) 拆分。
 - [SunsetMkt/anti-ip-attribution](https://github.com/SunsetMkt/anti-ip-attribution) 的六个分组，按 [GPL-3.0](licenses/GPL-3.0.txt) 筛选、调整和转换。
-- [SukkaW/Surge](https://github.com/SukkaW/Surge) 的下载域名列表，按 [AGPL-3.0](licenses/AGPL-3.0.txt) 转换。
+- [SukkaW/Surge](https://github.com/SukkaW/Surge) 的下载域名和 AI 列表，见 [AGPL-3.0](licenses/AGPL-3.0.txt)。
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Telegram、Steam、SteamCN、EHGallery、Epic、115 和 Claude，见 [GPL-2.0](licenses/GPL-2.0.txt) 和上游转载说明。
+- [Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash) 的 Copilot，见 [MIT](licenses/MIT-Accademia.txt)。
+- [QuixoticHeart/rule-set](https://github.com/QuixoticHeart/rule-set) 的 private、proxy、onedrive 和 fake-ip-filter，见 [GPL-3.0](licenses/GPL-3.0.txt)。请遵守上游关于禁止转载或发布至中国大陆地区的说明。
+- [666OS/rules](https://github.com/666OS/rules) 的 Direct 和 Private、[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 的 geolocation-!cn 和 anthropic、[Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) 的 applications，见 [GPL-3.0](licenses/GPL-3.0.txt)。
+- [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) 的 CN 网段，见 [CC-BY-SA-4.0](licenses/CC-BY-SA-4.0.txt) 和 [GPL-3.0](licenses/GPL-3.0.txt)。
 - 编译工具使用 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)。本仓库保留相应的 [可读规则源](sources/)、转换脚本及 Git 修改记录。

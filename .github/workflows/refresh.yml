@@ -22,20 +22,20 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build and check upstream data
         run: |
           set -euo pipefail
-          python3 build.py
+          python3 build.py --verify
           python3 -m unittest -v
-          git diff --stat -- rules sources manifest.json
+          git diff --stat -- rules sources readable manifest.json
       - name: Publish verified changes
         if: github.event_name == 'schedule' || inputs.publish
         run: |
           set -euo pipefail
-          git add -- rules sources manifest.json
+          git add -- rules sources readable manifest.json
           if git diff --cached --quiet; then
             echo 'All rules are up to date.'
             exit 0

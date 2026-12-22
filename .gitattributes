@@ -1,4 +1,6 @@
 * text=auto eol=lf
 rules/*.mrs binary
+rules/* -text
+readable/* -text
 sources/* -text
 licenses/* -text
