@@ -168,10 +168,10 @@
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2107227,
-      "count": 217549,
-      "input_count": 217549,
-      "sha256": "d120bad186974bd2c0600cb39aa4f4f18bc4cb3f105d4231effb3157c6ef16ae"
+      "bytes": 2110958,
+      "count": 217932,
+      "input_count": 217932,
+      "sha256": "1e6a5b60496310594bf0d808dccb4165666e86a35702c943f5abe7d6c61bb8fd"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 217549,
-      "sha256": "f5f57dfa0011d44a54aaa4a71faeb66e44d1b0f39d99599153c5aad4f1f28495",
+      "count": 217932,
+      "sha256": "ae02bfb208f3ab150d9dc1137773a01703fd66d96235b7a1f93ea8fb202cedd3",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
