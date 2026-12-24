@@ -11,10 +11,10 @@
     },
     "ai.txt": {
       "behavior": "classical",
-      "bytes": 2154,
-      "count": 59,
-      "input_count": 59,
-      "sha256": "9709ac80a9d44ca5d91fca8aa988977d8c166f4cc8f817f14a3545b6a78ea8b6",
+      "bytes": 2194,
+      "count": 60,
+      "input_count": 60,
+      "sha256": "64a1356790593ecf469be1fb18a0b27afa83811a38ca4613e76f4ee00ddd53d6",
       "url": "https://ruleset.skk.moe/Clash/non_ip/ai.txt"
     },
     "anthropic.mrs": {
@@ -58,11 +58,11 @@
     },
     "cncidr.mrs": {
       "behavior": "ipcidr",
-      "bytes": 24709,
-      "count": 5427,
-      "input_count": 5427,
-      "readable_sha256": "ab01c19a9e27616dd9ce8695e19718b97f3d6b83f81d1f7c8a932b124db3a9e9",
-      "sha256": "706d82a92fd37f7c6e1983362ae27970aa8badf4ca9ee4b05d895ffa8fe72feb",
+      "bytes": 24691,
+      "count": 5404,
+      "input_count": 5404,
+      "readable_sha256": "94176ac1bee29f219139c7a942d266ce8c79c4c115ba2497e68fff09258cbb3d",
+      "sha256": "6ca1297f7b049229d5b275ab05d7d724cfacf9af861fa4374e0f326fe6f032ab",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/mrs/cn.mrs"
     },
     "copilot.yaml": {
@@ -168,10 +168,10 @@
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2110958,
-      "count": 217932,
-      "input_count": 217932,
-      "sha256": "1e6a5b60496310594bf0d808dccb4165666e86a35702c943f5abe7d6c61bb8fd"
+      "bytes": 2111139,
+      "count": 217933,
+      "input_count": 217933,
+      "sha256": "e91d8bb10cef962701bd131cc3147aa03d6dd1647346487b0cf0f1dca085abfa"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 217932,
-      "sha256": "ae02bfb208f3ab150d9dc1137773a01703fd66d96235b7a1f93ea8fb202cedd3",
+      "count": 217933,
+      "sha256": "2555ef747899cbc81d59a46139a0222a0693b697f42b2b7e2b2838c957e31c61",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
