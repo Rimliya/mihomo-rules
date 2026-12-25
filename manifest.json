@@ -116,11 +116,11 @@
     },
     "geolocation-not-cn.mrs": {
       "behavior": "domain",
-      "bytes": 195146,
-      "count": 26855,
-      "input_count": 26855,
-      "readable_sha256": "d023f4964cc2f3f0174fd04cb604a4168d7162f0cea59ae59c1fc15793e6f074",
-      "sha256": "339628cda651cae927d700c6318ba11bcc170069bb5ddab396cea30538afbee1",
+      "bytes": 195729,
+      "count": 26928,
+      "input_count": 26928,
+      "readable_sha256": "59313cc683a0528575328b8810898b007a0edb405f1ffa694f73f6500297cfd9",
+      "sha256": "543d264e533f473d420c832521abb278b88cde7052aca96b81b32bae5f4ae148",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
     },
     "lancidr.mrs": {
@@ -168,10 +168,10 @@
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2111139,
-      "count": 217933,
-      "input_count": 217933,
-      "sha256": "e91d8bb10cef962701bd131cc3147aa03d6dd1647346487b0cf0f1dca085abfa"
+      "bytes": 2114537,
+      "count": 218302,
+      "input_count": 218302,
+      "sha256": "98e93847a0a0f7915fa9d729bc717cd831c0bbc5e0207d96ae49437395b86f06"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 217933,
-      "sha256": "2555ef747899cbc81d59a46139a0222a0693b697f42b2b7e2b2838c957e31c61",
+      "count": 218302,
+      "sha256": "0d6ee1b61e72ba7a9e6095b7cf93e510af0c4c08a7716747ab12b2929d3c102e",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
