@@ -1,6 +1,24 @@
-# Mihomo 规则集与 Shadowrocket Lite
+# Mihomo 规则集与 iOS 轻量分流
 
-这里提供 Mihomo / OpenClash 的独立规则集和 iOS 小火箭的轻量分流配置。仓库只包含公开规则、无节点配置及构建工具。
+这里提供 [Loon](#loon)、[Shadowrocket](#shadowrocket-lite) 和 [Mihomo / OpenClash](#mihomo--openclash-订阅) 的分流配置和规则集。仓库只包含公开规则、无节点配置及构建工具。
+
+## Loon
+
+[在 iPhone 上导入 Loon 订阅版](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FRimliya%2Fmihomo-rules%40main%2Floon%2FLite.lcf) · [查看主配置](loon/Lite.lcf) · [查看规则源](loon/rules/)
+
+如果上面的链接没有唤起 Loon，请复制下面的 CDN 地址，作为远程配置导入。
+
+```text
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/Lite.lcf
+```
+
+1. 已有自定义配置时请先备份，再导入新配置。在 Loon 添加自己的节点订阅。
+2. 使用分流模式，在「节点选择」里选好默认线路。Claude 优先列出美国节点，无匹配时可手动切换到「节点选择」。
+3. 确认 9 份订阅规则均已加载。以后刷新订阅资源即可更新这些规则。若有资源下载失败，可改用[内置全部规则的单文件版](https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/Lite-Standalone.lcf)。[GitHub 单文件备用地址](https://raw.githubusercontent.com/Rimliya/mihomo-rules/main/loon/Lite-Standalone.lcf)不依赖 CDN，规则随文件更新。
+
+常用国内服务、局域网和 Apple 默认直连。AI、Telegram、Google 和其他境外流量默认跟随所选节点。广告拦截可手动关闭。Claude 组包含 Stripe、Intercom、Segment 及部分 Cloudflare 验证域名，其他网站调用这些服务也会使用同一出口。两版都不包含节点、属地分流、脚本或 HTTPS 解密。
+
+格式参考 Loon 的[配置示例](https://nsloon.app/docs/Loon/config-example/)、[规则优先级](https://nsloon.app/docs/Rule/)和[导入链接说明](https://nsloon.app/docs/Scheme/)。
 
 ## Shadowrocket Lite
 
@@ -83,7 +101,9 @@ rules:
 
 在 Windows x64 或 Linux x64 下使用 Python 3.11 以上版本。运行 `python build.py` 拉取公开数据，或者运行 `python build.py --input-dir sources` 使用仓库快照复现。首次运行会下载指定版本的 Mihomo 并验证 SHA-256，也可用 `--archive` 指定对应的官方压缩包。运行 `python -m unittest -v` 验证来源范围、规则边界和文件摘要。
 
-[Refresh Mihomo rules](.github/workflows/refresh.yml) 每天北京时间 **06:23**（前一天 UTC 22:23）自动检查上游。校验通过且内容有变化时，工作流会将两种格式一起提交到 `main`。GitHub Actions 排队可能导致实际启动时间稍晚。
+[Refresh Mihomo rules](.github/workflows/refresh.yml) 每天北京时间 **06:23**（前一天 UTC 22:23）自动检查上游。校验通过且内容有变化时，工作流会将三种格式一起提交到 `main`。GitHub Actions 排队可能导致实际启动时间稍晚。
+
+运行 `python build_shadowrocket.py` 和 `python build_loon.py` 可分别生成两种移动端配置。两者共用已校验、去重和排序的规则。Loon 生成器将 IPv6 网段写成 `IP-CIDR6`，使用 `[Remote Filter]` 选择节点，并把中国大陆 IP 直连规则放在最后一份远程列表的末尾，避免优先于更具体的订阅网段。局域网规则保留在主配置中。
 
 在已更新或回退的快照上执行 `python build_shadowrocket.py` 可离线生成 `shadowrocket/Lite.conf` 及 10 份独立的 `.list`。生成器使用公开清单校验输入摘要，保留精确域名与后缀的区别。移动端更新复用秋风广告、Sukka 的 AI 和下载列表、Anthropic、Claude、Copilot、Telegram、SteamCN 和 115 规则。常用国内域名、美国节点筛选和服务例外在 [生成器](build_shadowrocket.py) 中维护。修改生成器后请运行 `python -m unittest -v` 并一同提交生成文件。测试覆盖配置结构、策略引用和代表性域名的预期匹配，未启动 iOS 客户端。
 

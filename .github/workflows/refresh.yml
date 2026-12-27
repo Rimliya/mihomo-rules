@@ -8,6 +8,9 @@ on:
       - 'build_shadowrocket.py'
       - 'test_shadowrocket.py'
       - 'shadowrocket/**'
+      - 'build_loon.py'
+      - 'test_loon.py'
+      - 'loon/**'
   workflow_dispatch:
     inputs:
       publish:
@@ -36,20 +39,22 @@ jobs:
       - name: Refresh and verify Mihomo rules
         if: github.event_name != 'push'
         run: python3 build.py --verify
-      - name: Build Shadowrocket Lite and test both formats
+      - name: Build Shadowrocket and Loon Lite and test all formats
         run: |
           set -euo pipefail
           python3 build_shadowrocket.py
+          python3 build_loon.py
           python3 -m unittest -v
-          git diff --stat -- rules sources readable manifest.json shadowrocket
+          git diff --stat -- rules sources readable manifest.json shadowrocket loon
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            git diff --exit-code -- shadowrocket
+            git diff --exit-code -- shadowrocket loon
           fi
       - name: Publish verified changes
         if: github.event_name == 'schedule' || inputs.publish
         run: |
           set -euo pipefail
           git add -- rules sources readable manifest.json shadowrocket/Lite.conf shadowrocket/rules
+          git add -- loon/Lite.lcf loon/Lite-Standalone.lcf loon/rules
           if git diff --cached --quiet; then
             echo 'All rules are up to date.'
             exit 0

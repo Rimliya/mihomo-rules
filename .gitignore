@@ -7,6 +7,15 @@
 !/build.py
 !/build_shadowrocket.py
 !/test_shadowrocket.py
+!/build_loon.py
+!/test_loon.py
+!/loon/
+/loon/*
+!/loon/Lite.lcf
+!/loon/Lite-Standalone.lcf
+!/loon/rules/
+/loon/rules/*
+!/loon/rules/*.lsr
 !/shadowrocket/
 /shadowrocket/*
 !/shadowrocket/Lite.conf

@@ -128,9 +128,9 @@ def normalize(row):
     return kind, value.lower()
 
 
-def render(root=ROOT):
-    files, seen, suffix = {}, set(), set()
-    lines = [HEADER.rstrip()]
+def mobile_sections(root=ROOT):
+    """Yield the same ordered, checked destinations for both mobile clients."""
+    seen, suffix = set(), set()
     for name, policy, rows in sections(root):
         items = []
         normalized = [normalize(row) for row in rows]
@@ -152,6 +152,13 @@ def render(root=ROOT):
             seen.add((kind, value))
             items.append((kind, value))
         check(items, "empty list: " + name)
+        yield name, policy, items
+
+
+def render(root=ROOT):
+    files = {}
+    lines = [HEADER.rstrip()]
+    for name, policy, items in mobile_sections(root):
         lines.extend(["", f"# {name} · {len(items)}"])
         export = []
         for kind, value in items:

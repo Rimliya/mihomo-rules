@@ -1,0 +1,64 @@
+# Rimliya · Loon 轻量分流
+# 导入后在 Loon 中添加自己的节点或订阅，在「节点选择」中指定线路，并使用分流模式。
+# Claude 优先列出美国节点。没有对应节点时，请手动选「节点选择」。
+# Stripe、Intercom、Segment 和部分 Cloudflare 验证域名也跟随 Claude。
+# 来源与许可见 Rimliya/mihomo-rules 仓库 README。
+
+[General]
+skip-proxy = 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,localhost,*.local,captive.apple.com
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32
+dns-server = system
+ip-mode = dual
+ipv6-vif = auto
+allow-wifi-access = false
+udp-fallback-mode = REJECT
+
+[Proxy]
+
+[Remote Proxy]
+
+[Remote Filter]
+全部节点 = NameRegex,FilterKey="^(?!.*(?:剩余流量|流量重置|剩余套餐|套餐到期|到期时间|过期时间|官网地址|订阅地址|更新订阅|使用说明)).+$"
+美国节点 = NameRegex,FilterKey="(?i)^(?!.*(?:剩余流量|流量重置|剩余套餐|套餐到期|到期时间|过期时间|官网地址|订阅地址|更新订阅|使用说明)).*(?:🇺🇸|美国|美國|洛杉矶|西雅图|硅谷|纽约|United States|(?:^|[^a-z])usa?(?:[^a-z]|$)).*$"
+
+[Proxy Group]
+节点选择 = select,全部节点
+Claude = select,美国节点,节点选择
+AI = select,节点选择,美国节点
+Telegram = select,节点选择,美国节点
+Apple = select,DIRECT,节点选择
+Google = select,节点选择,美国节点,DIRECT
+广告拦截 = select,REJECT,DIRECT
+漏网之鱼 = select,节点选择,DIRECT
+
+[Rule]
+
+# Local · 15
+DOMAIN-SUFFIX,localhost,DIRECT
+DOMAIN-SUFFIX,local,DIRECT
+DOMAIN-SUFFIX,lan,DIRECT
+DOMAIN-SUFFIX,home.arpa,DIRECT
+DOMAIN,captive.apple.com,DIRECT
+DOMAIN,localhost.weixin.qq.com,DIRECT
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+IP-CIDR6,fc00::/7,DIRECT,no-resolve
+IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+FINAL,漏网之鱼
+
+[Remote Rule]
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Claude.lsr,policy=Claude,tag=Lite-Claude,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/AI.lsr,policy=AI,tag=Lite-AI,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Telegram.lsr,policy=Telegram,tag=Lite-Telegram,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Ads.lsr,policy=广告拦截,tag=Lite-Ads,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Apple.lsr,policy=Apple,tag=Lite-Apple,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Google.lsr,policy=Google,tag=Lite-Google,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Proxy.lsr,policy=节点选择,tag=Lite-Proxy,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/Download.lsr,policy=DIRECT,tag=Lite-Download,enabled=true
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/loon/rules/China.lsr,policy=DIRECT,tag=Lite-China,enabled=true
