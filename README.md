@@ -1,8 +1,31 @@
-# Mihomo 规则集
+# Mihomo 规则集与 Shadowrocket Lite
 
-给 Mihomo 和 OpenClash 使用的公开规则。包含广告过滤、下载域名、局域网地址和六个平台的分流。仓库只发布规则、公开源数据和构建工具。
+这里提供 Mihomo / OpenClash 的独立规则集和 iOS 小火箭的轻量分流配置。仓库只包含公开规则、无节点配置及构建工具。
 
-## 订阅
+## Shadowrocket Lite
+
+在小火箭的「配置」页点右上角「+」，粘贴下面的 CDN 地址。下载后选中 `Lite.conf` 并使用配置。回到首页，选择自己的节点，将「全局路由」设为「配置」。
+
+```text
+https://cdn.jsdelivr.net/gh/Rimliya/mihomo-rules@main/shadowrocket/Lite.conf
+```
+
+[GitHub 备用下载](https://raw.githubusercontent.com/Rimliya/mihomo-rules/main/shadowrocket/Lite.conf) · [查看配置](shadowrocket/Lite.conf) · [单独使用各类规则](shadowrocket/rules/)
+
+配置不提供节点。请在首页单独添加自己的节点或订阅。全部规则都已写入同一份文件，不需要逐项导入 `.list`，也无需安装证书、启用 HTTPS 解密或脚本。要定期拉取新版，请在「设置 → 自动更新 → 配置」开启自动后台更新，间隔选 1 天，并允许 iOS 后台 App 刷新。手机实际获取时间受 iOS 后台调度和 CDN 缓存影响。自行修改前请另存副本。
+
+| 策略 | 默认行为 |
+| --- | --- |
+| 国内常用服务、局域网、下载域名 | 直连。下载列表也包含海外文件托管站。GitHub 和 Google 的专用规则优先 |
+| 美国节点、Claude | 按名称筛选美国节点，手动选择。没有匹配项时将 Claude 改选 PROXY |
+| AI、Google、Telegram | 跟随首页节点，也可手动切换 |
+| Apple | 默认直连 |
+| 广告拦截 | 默认拒绝。排查误拦截时可暂时切换到直连 |
+| 漏网之鱼 | 中国大陆 IP 直连，其余默认跟随首页节点 |
+
+Claude 组也涵盖 Stripe、Intercom、Segment 和部分 Cloudflare 验证域名，其他网站使用这些域名时同样会经过该组。轻量版使用秋风广告规则，不加载完整的 Loyalsoldier 广告库、桌面进程规则或属地分流，也不进行周期性节点测速。
+
+## Mihomo / OpenClash 订阅
 
 24 个上游输入生成 28 份订阅，包含 14 份 MRS、13 份 YAML、1 份 TXT。[完整清单](manifest.json) 列出文件大小、行为类型、条目数与 SHA-256。下表前 9 份由本仓库筛选或编译，其余 19 份按[来源映射](mirrors.json)保留原格式。原生 MRS 的可读导出见 [readable](readable/)。
 
@@ -60,7 +83,9 @@ rules:
 
 在 Windows x64 或 Linux x64 下使用 Python 3.11 以上版本。运行 `python build.py` 拉取公开数据，或者运行 `python build.py --input-dir sources` 使用仓库快照复现。首次运行会下载指定版本的 Mihomo 并验证 SHA-256，也可用 `--archive` 指定对应的官方压缩包。运行 `python -m unittest -v` 验证来源范围、规则边界和文件摘要。
 
-[Refresh Mihomo rules](.github/workflows/refresh.yml) 每天北京时间 **06:23**（前一天 UTC 22:23）自动检查上游。校验通过且内容有变化时，工作流会提交到 `main`。GitHub Actions 排队可能导致实际启动时间稍晚。
+[Refresh Mihomo rules](.github/workflows/refresh.yml) 每天北京时间 **06:23**（前一天 UTC 22:23）自动检查上游。校验通过且内容有变化时，工作流会将两种格式一起提交到 `main`。GitHub Actions 排队可能导致实际启动时间稍晚。
+
+在已更新或回退的快照上执行 `python build_shadowrocket.py` 可离线生成 `shadowrocket/Lite.conf` 及 10 份独立的 `.list`。生成器使用公开清单校验输入摘要，保留精确域名与后缀的区别。移动端更新复用秋风广告、Sukka 的 AI 和下载列表、Anthropic、Claude、Copilot、Telegram、SteamCN 和 115 规则。常用国内域名、美国节点筛选和服务例外在 [生成器](build_shadowrocket.py) 中维护。修改生成器后请运行 `python -m unittest -v` 并一同提交生成文件。测试覆盖配置结构、策略引用和代表性域名的预期匹配，未启动 iOS 客户端。
 
 也可以在 Actions 中选择 **Refresh Mihomo rules** 并点击 **Run workflow**。取消勾选发布选项时只校验。
 

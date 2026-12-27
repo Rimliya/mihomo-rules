@@ -1,5 +1,13 @@
 name: Refresh Mihomo rules
 on:
+  # Validate generator changes on main without publishing an upstream refresh.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh.yml'
+      - 'build_shadowrocket.py'
+      - 'test_shadowrocket.py'
+      - 'shadowrocket/**'
   workflow_dispatch:
     inputs:
       publish:
@@ -25,17 +33,23 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Build and check upstream data
+      - name: Refresh and verify Mihomo rules
+        if: github.event_name != 'push'
+        run: python3 build.py --verify
+      - name: Build Shadowrocket Lite and test both formats
         run: |
           set -euo pipefail
-          python3 build.py --verify
+          python3 build_shadowrocket.py
           python3 -m unittest -v
-          git diff --stat -- rules sources readable manifest.json
+          git diff --stat -- rules sources readable manifest.json shadowrocket
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            git diff --exit-code -- shadowrocket
+          fi
       - name: Publish verified changes
         if: github.event_name == 'schedule' || inputs.publish
         run: |
           set -euo pipefail
-          git add -- rules sources readable manifest.json
+          git add -- rules sources readable manifest.json shadowrocket/Lite.conf shadowrocket/rules
           if git diff --cached --quiet; then
             echo 'All rules are up to date.'
             exit 0

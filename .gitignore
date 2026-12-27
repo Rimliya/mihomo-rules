@@ -5,6 +5,14 @@
 !/.github/
 !/README.md
 !/build.py
+!/build_shadowrocket.py
+!/test_shadowrocket.py
+!/shadowrocket/
+/shadowrocket/*
+!/shadowrocket/Lite.conf
+!/shadowrocket/rules/
+/shadowrocket/rules/*
+!/shadowrocket/rules/*.list
 !/test_rules.py
 !/manifest.json
 !/mirrors.json
