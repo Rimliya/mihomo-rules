@@ -186,7 +186,7 @@ IP-CIDR6,2001:b28:f23c::/47,Telegram,no-resolve
 IP-CIDR6,2001:b28:f23f::/48,Telegram,no-resolve
 IP-CIDR6,2a0a:f280::/29,Telegram,no-resolve
 
-# Ads · 1006
+# Ads · 1024
 IP-CIDR,111.20.26.186/32,广告拦截,no-resolve
 IP-CIDR,112.84.130.73/32,广告拦截,no-resolve
 IP-CIDR,116.142.251.100/32,广告拦截,no-resolve
@@ -296,7 +296,6 @@ DOMAIN,ads.adfunlink.com,广告拦截
 DOMAIN,ads.auctions.yahoo.com,广告拦截
 DOMAIN,ads.cup.com.cn,广告拦截
 DOMAIN,ads.finance.yahoo.com,广告拦截
-DOMAIN,ads.google.cn,广告拦截
 DOMAIN,ads.huan.tv,广告拦截
 DOMAIN,ads.huantest.com,广告拦截
 DOMAIN,ads.icloseli.cn,广告拦截
@@ -325,7 +324,6 @@ DOMAIN,adse.test.ximalaya.com,广告拦截
 DOMAIN,adse.wsa.ximalaya.com,广告拦截
 DOMAIN,adse.ximalaya.com,广告拦截
 DOMAIN,adsebs.ximalaya.com,广告拦截
-DOMAIN,adsense.google.cn,广告拦截
 DOMAIN,adserver.unityads.unity3d.com,广告拦截
 DOMAIN,adservice.google.com,广告拦截
 DOMAIN,adservice.sigmob.cn,广告拦截
@@ -401,6 +399,7 @@ DOMAIN,analysis.chatglm.cn,广告拦截
 DOMAIN,analysis.yozocloud.cn,广告拦截
 DOMAIN,analytics-api.samsunghealthcn.com,广告拦截
 DOMAIN,analytics.adjust.cn,广告拦截
+DOMAIN,analytics.map.qq.com,广告拦截
 DOMAIN,analytics.oceanengine.com,广告拦截
 DOMAIN,analytics.pinterest.com,广告拦截
 DOMAIN,analytics.pointdrive.linkedin.com,广告拦截
@@ -408,6 +407,7 @@ DOMAIN,analytics.query.yahoo.com,广告拦截
 DOMAIN,analytics.rayjump.com,广告拦截
 DOMAIN,analytics.s3.amazonaws.com,广告拦截
 DOMAIN,analytics.tiktok.com,广告拦截
+DOMAIN,analytics.us.tiktok.com,广告拦截
 DOMAIN,analytics.woozooo.com,广告拦截
 DOMAIN,analyticsengine.s3.amazonaws.com,广告拦截
 DOMAIN,analyze.lemurbrowser.com,广告拦截
@@ -469,6 +469,7 @@ DOMAIN,bdapi-ads.realmemobile.com,广告拦截
 DOMAIN,bdapi-in-ads.realmemobile.com,广告拦截
 DOMAIN,bdapi.ads.oppomobile.com,广告拦截
 DOMAIN,bdcdncnc.inter.71edge.com,广告拦截
+DOMAIN,bdlog.tanx.com,广告拦截
 DOMAIN,beacon-api.aliyuncs.com,广告拦截
 DOMAIN,beacon.qq.com,广告拦截
 DOMAIN,beaconcdn.qq.com,广告拦截
@@ -478,13 +479,14 @@ DOMAIN,bes-mtj.baidu.com,广告拦截
 DOMAIN,bgg.baidu.com,广告拦截
 DOMAIN,bianxian.com,广告拦截
 DOMAIN,bid.shanghailingye.cn,广告拦截
-DOMAIN,biz.weibo.com,广告拦截
 DOMAIN,bj-td-menta-01-callback.advlion.com,广告拦截
 DOMAIN,bj.ad.track.66mobi.com,广告拦截
 DOMAIN,books-analytics-events.apple.com,广告拦截
 DOMAIN,boost-cmp.hismarttv.com,广告拦截
 DOMAIN,bootpreload.uve.weibo.com,广告拦截
+DOMAIN,bootrealtime.uve.weibo.com,广告拦截
 DOMAIN,brandadsstatic.vivo.com.cn,广告拦截
+DOMAIN,brandvideo.biz.weibo.com,广告拦截
 DOMAIN,browser.events.data.msn.cn,广告拦截
 DOMAIN,browser.events.data.msn.com,广告拦截
 DOMAIN,browsercfg-drcn.cloud.dbankcloud.cn,广告拦截
@@ -516,6 +518,7 @@ DOMAIN,cdn.liftoff-creatives.io,广告拦截
 DOMAIN,cdn.ynuf.aliapp.org,广告拦截
 DOMAIN,cfg.imtt.qq.com,广告拦截
 DOMAIN,chat1.jd.com,广告拦截
+DOMAIN,cheka.biz.weibo.com,广告拦截
 DOMAIN,chiq-cloud.com,广告拦截
 DOMAIN,ck.ads.oppomobile.com,广告拦截
 DOMAIN,click.chinaliftoff.io,广告拦截
@@ -589,6 +592,7 @@ DOMAIN,events-drcn.op.dbankcloud.cn,广告拦截
 DOMAIN,events.reddit.com,广告拦截
 DOMAIN,events.redditmedia.com,广告拦截
 DOMAIN,eventv1.leidong.rayenergytech.com,广告拦截
+DOMAIN,ex.m.jd.com,广告拦截
 DOMAIN,fclog.baidu.com,广告拦截
 DOMAIN,feed-image.baidu.com,广告拦截
 DOMAIN,file.daihuo.qq.com,广告拦截
@@ -605,7 +609,6 @@ DOMAIN,g.fancyapi.com,广告拦截
 DOMAIN,g2.ganjing.world,广告拦截
 DOMAIN,game.loveota.com,广告拦截
 DOMAIN,gdfp.gifshow.com,广告拦截
-DOMAIN,gemini.yahoo.com,广告拦截
 DOMAIN,geo.yahoo.com,广告拦截
 DOMAIN,getui.cn,广告拦截
 DOMAIN,ggx.cmvideo.cn,广告拦截
@@ -667,6 +670,7 @@ DOMAIN,iadsdk.apple.com,广告拦截
 DOMAIN,ifacelog.iqiyi.com,广告拦截
 DOMAIN,ifs.tanx.com,广告拦截
 DOMAIN,ii.gdt.qq.com,广告拦截
+DOMAIN,im-x.jd.com,广告拦截
 DOMAIN,image-ad.sm.cn,广告拦截
 DOMAIN,image.hpplay.cn,广告拦截
 DOMAIN,images.outbrainimg.com,广告拦截
@@ -696,6 +700,7 @@ DOMAIN,jpush.cn,广告拦截
 DOMAIN,jpush.html5.qq.com,广告拦截
 DOMAIN,jpush.io,广告拦截
 DOMAIN,jswebcollects.kugou.com,广告拦截
+DOMAIN,kadmimage.biz.weibo.com,广告拦截
 DOMAIN,kde.qq.com,广告拦截
 DOMAIN,kepler.jd.com,广告拦截
 DOMAIN,kl.67it.com,广告拦截
@@ -881,6 +886,8 @@ DOMAIN,plbslog.umeng.com,广告拦截
 DOMAIN,pms.mb.qq.com,广告拦截
 DOMAIN,policy.video.ptqy.gitv.tv,广告拦截
 DOMAIN,pos.baidu.com,广告拦截
+DOMAIN,preload-click.uve.weibo.com,广告拦截
+DOMAIN,preload-impression.uve.weibo.com,广告拦截
 DOMAIN,prod-mediate-events.applovin.com,广告拦截
 DOMAIN,prom-sdkv2.jysper.net,广告拦截
 DOMAIN,promotion-partner.kuaishou.com,广告拦截
@@ -943,9 +950,12 @@ DOMAIN,sdk.hzzfcm.com,广告拦截
 DOMAIN,sdk.markmedia.com.cn,广告拦截
 DOMAIN,sdk.mobads.adwangmai.com,广告拦截
 DOMAIN,sdk.zhangyuyidong.cn,广告拦截
+DOMAIN,sdkaction.biz.weibo.com,广告拦截
 DOMAIN,sdkapi.cloooud.com,广告拦截
 DOMAIN,sdkapp.uve.weibo.com,广告拦截
 DOMAIN,sdkauth.hpplay.cn,广告拦截
+DOMAIN,sdkclick.biz.weibo.com,广告拦截
+DOMAIN,sdkclick.uve.weibo.com,广告拦截
 DOMAIN,sdkconf.avlyun.com,广告拦截
 DOMAIN,sdkconfig.ad.intl.xiaomi.com,广告拦截
 DOMAIN,sdkconfig.ad.xiaomi.com,广告拦截
@@ -953,6 +963,7 @@ DOMAIN,sdkconfig.play.aiseet.atianqi.com,广告拦截
 DOMAIN,sdkconfig.video.qq.com,广告拦截
 DOMAIN,sdkg.fancyapi.com,广告拦截
 DOMAIN,sdklog.zhangyuyidong.cn,广告拦截
+DOMAIN,sdkmonitor.biz.weibo.com,广告拦截
 DOMAIN,sdkoptedge.chinanetcenter.com,广告拦截
 DOMAIN,sdkreport.e.qq.com,广告拦截
 DOMAIN,sdktmp.hubcloud.com.cn,广告拦截
@@ -963,6 +974,7 @@ DOMAIN,search5-search-hl.ixigua.com,广告拦截
 DOMAIN,search5-search.ixigua.com,广告拦截
 DOMAIN,securemetrics.apple.com,广告拦截
 DOMAIN,securepubads.g.doubleclick.net,广告拦截
+DOMAIN,seeds-sina.xycdn.com,广告拦截
 DOMAIN,sensors-log.dongqiudi.com,广告拦截
 DOMAIN,sentry.music.163.com,广告拦截
 DOMAIN,service.changhong.upgrade2.huan.tv,广告拦截
@@ -970,6 +982,7 @@ DOMAIN,service.vmos.cn,广告拦截
 DOMAIN,sf16-static.i18n-pglstatp.com,广告拦截
 DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,广告拦截
 DOMAIN,sf6-fe-tos.pglstatp-toutiao.com,广告拦截
+DOMAIN,sh.jd.com,广告拦截
 DOMAIN,shihuo-new.log.shihuocdn.cn,广告拦截
 DOMAIN,shihuo.log.shihuocdn.cn,广告拦截
 DOMAIN,shouji.sogou.com,广告拦截
@@ -997,6 +1010,7 @@ DOMAIN,stats.wp.com,广告拦截
 DOMAIN,stg-data.ads.heytapmobi.com,广告拦截
 DOMAIN,stun.hitv.com,广告拦截
 DOMAIN,success.ctobsnssdk.com,广告拦截
+DOMAIN,sugar.zhihu.com,广告拦截
 DOMAIN,supply.inmobicdn.net,广告拦截
 DOMAIN,sv-video.play.aiseet.atianqi.com,广告拦截
 DOMAIN,syh-imp.cdnjtzy.com,广告拦截
@@ -1050,6 +1064,7 @@ DOMAIN,tnc3-bjlgy.snssdk.com,广告拦截
 DOMAIN,tnc3-bjlgy.toutiaoapi.com,广告拦截
 DOMAIN,tobapplog.ctobsnssdk.com,广告拦截
 DOMAIN,toblog.ctobsnssdk.com,广告拦截
+DOMAIN,toblog.volceapplog.com,广告拦截
 DOMAIN,tpa-hcdn.iqiyi.com,广告拦截
 DOMAIN,tpc.googlesyndication-cn.com,广告拦截
 DOMAIN,tpc.googlesyndication.com,广告拦截
@@ -1126,6 +1141,7 @@ DOMAIN,vipgslb.hpplay.cn,广告拦截
 DOMAIN,virusinfo-cloudscan-cn.heytapmobi.com,广告拦截
 DOMAIN,vlive.qqvideo.tc.qq.com,广告拦截
 DOMAIN,volc.bj.ad.track.66mobi.com,广告拦截
+DOMAIN,vs.biz.weibo.com,广告拦截
 DOMAIN,vungle.com,广告拦截
 DOMAIN,w.l.qq.com,广告拦截
 DOMAIN,w1.askwai.com,广告拦截
@@ -1133,6 +1149,8 @@ DOMAIN,w1.gskwai.com,广告拦截
 DOMAIN,w1.kskwai.com,广告拦截
 DOMAIN,watson.microsoft.com,广告拦截
 DOMAIN,watson.telemetry.microsoft.com,广告拦截
+DOMAIN,wbapp.mobile.sina.cn,广告拦截
+DOMAIN,wbapp.uve.weibo.com,广告拦截
 DOMAIN,wcp.taobao.com,广告拦截
 DOMAIN,weather-analytics-events.apple.com,广告拦截
 DOMAIN,weather-community-drcn.weather.dbankcloud.cn,广告拦截

@@ -36,10 +36,10 @@
     },
     "awa-domain.mrs": {
       "behavior": "domain",
-      "bytes": 8657,
-      "count": 991,
-      "input_count": 996,
-      "sha256": "33cd86778eea33a5b506c22c7dfd24e8ff8c5372a6e5962bb6fd57d5893d244b"
+      "bytes": 8767,
+      "count": 1009,
+      "input_count": 1014,
+      "sha256": "89cb239a6f05746c58d061b441f1e8c39e3530025e928d7c1c0d716bfad6b36b"
     },
     "awa-other.yaml": {
       "behavior": "classical",
@@ -168,10 +168,10 @@
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2115778,
-      "count": 218685,
-      "input_count": 218685,
-      "sha256": "52ad7e729a6b0976077586be997b095a316e57ba04957d43a48a46db95494c15"
+      "bytes": 2145409,
+      "count": 221764,
+      "input_count": 221764,
+      "sha256": "ab7e979a959ae8fcbfa7c517dde19a0a22157296f62e761bf0408ad72fe6342b"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -228,8 +228,8 @@
   },
   "sources": {
     "awa.yaml": {
-      "count": 1013,
-      "sha256": "66457bc49f12aaa87d2c4229a4fcc1aa9d8202f1418905cb26cf3c1db35fd818",
+      "count": 1031,
+      "sha256": "f8e30d5a388cf529a2cfe411486688b16e8705b3042013e1804625eb2135a0cf",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml"
     },
     "download.txt": {
@@ -239,12 +239,12 @@
     },
     "lancidr.yaml": {
       "count": 28,
-      "sha256": "a5e833af11e66049c1b1e06dbb47aa3e02df2cea7fcdebf46b59fefb6087525a",
+      "sha256": "632b1022de09ee4829bdb3271a3d843c913b844e90596376669124d0cdbad55a",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 218685,
-      "sha256": "5fa70ed790f1b772822f981fdc393a14a86881d1ba5c7ac43f59e10901c08bf9",
+      "count": 221764,
+      "sha256": "6c193bf5bcab8139a2df2f9c74c4ac61fc72ecfd26eb39a87dd3c92b3f641213",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
