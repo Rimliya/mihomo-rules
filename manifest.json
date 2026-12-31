@@ -36,10 +36,10 @@
     },
     "awa-domain.mrs": {
       "behavior": "domain",
-      "bytes": 8767,
-      "count": 1009,
-      "input_count": 1014,
-      "sha256": "89cb239a6f05746c58d061b441f1e8c39e3530025e928d7c1c0d716bfad6b36b"
+      "bytes": 8872,
+      "count": 1020,
+      "input_count": 1025,
+      "sha256": "bd99a70f110d42be23c9850f2c55aed2537e781065f53a246791ae68eb02ed36"
     },
     "awa-other.yaml": {
       "behavior": "classical",
@@ -58,11 +58,11 @@
     },
     "cncidr.mrs": {
       "behavior": "ipcidr",
-      "bytes": 24691,
-      "count": 5404,
-      "input_count": 5404,
-      "readable_sha256": "94176ac1bee29f219139c7a942d266ce8c79c4c115ba2497e68fff09258cbb3d",
-      "sha256": "6ca1297f7b049229d5b275ab05d7d724cfacf9af861fa4374e0f326fe6f032ab",
+      "bytes": 24583,
+      "count": 5407,
+      "input_count": 5407,
+      "readable_sha256": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff",
+      "sha256": "ac309db5e638c888841f39095d1e7d89c012aa16f1aa4959debc0fe1f9468fc6",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/mrs/cn.mrs"
     },
     "copilot.yaml": {
@@ -84,10 +84,10 @@
     },
     "download.mrs": {
       "behavior": "domain",
-      "bytes": 19623,
+      "bytes": 19613,
       "count": 1970,
       "input_count": 1970,
-      "sha256": "4266c3a6211e1df61aad33186cee105ca9a51ea4191cbc7a531bee8941b1ca12"
+      "sha256": "73938d2cdf64e00b9c9bd5de6aaab4db8b022a1fe26c04c89f175bd645d75d42"
     },
     "ehgallery.yaml": {
       "behavior": "classical",
@@ -116,11 +116,11 @@
     },
     "geolocation-not-cn.mrs": {
       "behavior": "domain",
-      "bytes": 196150,
-      "count": 26988,
-      "input_count": 26988,
-      "readable_sha256": "43442b3c8ece0d62967759898cf6970f899e73fc935a93060a4b699d11f743b0",
-      "sha256": "ace2ef801d7275e1b46a77821b82aa725405d6627b3af17d9ebf3eae4ffbba3e",
+      "bytes": 195972,
+      "count": 26999,
+      "input_count": 26999,
+      "readable_sha256": "37efb249bc72a60b4de0e1069077b8a5bab09b0ae2288795dbfbafe2edef13fe",
+      "sha256": "265d5b3ea9975e320bc3fa8d475b926245830dce2fbda1be08ae4a6dbd3687b7",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
     },
     "lancidr.mrs": {
@@ -159,19 +159,19 @@
     },
     "proxy-domain.mrs": {
       "behavior": "domain",
-      "bytes": 196461,
-      "count": 27021,
-      "input_count": 27021,
-      "readable_sha256": "854321b3ccd939b9f022953d19b89365fd71150ed1ff0fa88e93f627c793bf1a",
-      "sha256": "f202f0cb6335864df16a88bedd65d7381dc91adb38b79223d21ad87f10602143",
+      "bytes": 195060,
+      "count": 26873,
+      "input_count": 26873,
+      "readable_sha256": "a792f2bfdc1d4fdcc963ce7fedfb368aabdbe7d41c69f50bdfb06942ce9dff18",
+      "sha256": "2e9b73b44e895adc5a6a0446c8592194fd8ee858df8c85ac1c87c5f6b7022583",
       "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/proxy.mrs"
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2148070,
-      "count": 222085,
-      "input_count": 222085,
-      "sha256": "a8413abf7bde6662f0ec8039ccf077d67f0f5dee90b1fe4d821428cef9d05f1c"
+      "bytes": 2150965,
+      "count": 222487,
+      "input_count": 222487,
+      "sha256": "c8c0b32812aa71ab60100ab5c2a70daa8e1d06fe58e4f5143659acd6bb8bbf2d"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -228,13 +228,13 @@
   },
   "sources": {
     "awa.yaml": {
-      "count": 1031,
-      "sha256": "f8e30d5a388cf529a2cfe411486688b16e8705b3042013e1804625eb2135a0cf",
+      "count": 1042,
+      "sha256": "126a8ebed8469d5a435fd1ee5081880802a0e528bbcfb9bbd2eef530c1261991",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml"
     },
     "download.txt": {
       "count": 1970,
-      "sha256": "b9ec992c11702d7fff12fb48878f1443526f6c077fc5f7bb741c5f295f23903f",
+      "sha256": "08a10c9970360efe6aa565e3a2d5a73b9cee784a738b87fa72b45a3e252165c5",
       "url": "https://ruleset.skk.moe/Clash/domainset/download.txt"
     },
     "lancidr.yaml": {
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 222085,
-      "sha256": "fb6959ae3cc69834e97c86c00975efb6b962b541d000bffa8195f6e72d2d58a1",
+      "count": 222487,
+      "sha256": "c65cf6629e02e405e997fbc84cc0beb260dbb5d7556b99f7e2c1257327904ed4",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
