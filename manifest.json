@@ -116,11 +116,11 @@
     },
     "geolocation-not-cn.mrs": {
       "behavior": "domain",
-      "bytes": 195972,
-      "count": 26999,
-      "input_count": 26999,
-      "readable_sha256": "37efb249bc72a60b4de0e1069077b8a5bab09b0ae2288795dbfbafe2edef13fe",
-      "sha256": "265d5b3ea9975e320bc3fa8d475b926245830dce2fbda1be08ae4a6dbd3687b7",
+      "bytes": 195996,
+      "count": 27006,
+      "input_count": 27006,
+      "readable_sha256": "1b4218ee0eb727833f911731d3b65a34280af918aded3648de990ba0973f6649",
+      "sha256": "e814244036119ce5c8ca2a870dd857b3f53bb072fd3f4536bc94e12f2e7cb62c",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
     },
     "lancidr.mrs": {
@@ -159,19 +159,19 @@
     },
     "proxy-domain.mrs": {
       "behavior": "domain",
-      "bytes": 195060,
-      "count": 26873,
-      "input_count": 26873,
-      "readable_sha256": "a792f2bfdc1d4fdcc963ce7fedfb368aabdbe7d41c69f50bdfb06942ce9dff18",
-      "sha256": "2e9b73b44e895adc5a6a0446c8592194fd8ee858df8c85ac1c87c5f6b7022583",
+      "bytes": 195141,
+      "count": 26878,
+      "input_count": 26878,
+      "readable_sha256": "fbaaae9a7749535b3c38614917e2ce492195695c998b4e5a99b33303be207bde",
+      "sha256": "748be5a86017149e59d6f6aff03813b40ef9042c0634872056e41ba490750a3d",
       "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/proxy.mrs"
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2150965,
-      "count": 222487,
-      "input_count": 222487,
-      "sha256": "c8c0b32812aa71ab60100ab5c2a70daa8e1d06fe58e4f5143659acd6bb8bbf2d"
+      "bytes": 2155169,
+      "count": 222902,
+      "input_count": 222902,
+      "sha256": "e5cffb38e8d149ada6f20c526b8e14caf9308bfffef671dfdb95e085e59ff827"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 222487,
-      "sha256": "c65cf6629e02e405e997fbc84cc0beb260dbb5d7556b99f7e2c1257327904ed4",
+      "count": 222902,
+      "sha256": "b132456c6d5933447a73616c3e10ddcc512fc58153e7eeaca1bb675a61769021",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
