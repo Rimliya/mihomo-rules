@@ -159,19 +159,19 @@
     },
     "proxy-domain.mrs": {
       "behavior": "domain",
-      "bytes": 195141,
-      "count": 26878,
-      "input_count": 26878,
-      "readable_sha256": "fbaaae9a7749535b3c38614917e2ce492195695c998b4e5a99b33303be207bde",
-      "sha256": "748be5a86017149e59d6f6aff03813b40ef9042c0634872056e41ba490750a3d",
+      "bytes": 194987,
+      "count": 26879,
+      "input_count": 26879,
+      "readable_sha256": "c897b10557653bd4303f2449084ebc14b7464d8c18dfdaf8d882e74fad3af82c",
+      "sha256": "b0b73b4dfa005353054909b048e5860caecbd707d1304030b3f85e8011bbe8e8",
       "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/proxy.mrs"
     },
     "reject.mrs": {
       "behavior": "domain",
-      "bytes": 2155169,
-      "count": 222902,
-      "input_count": 222902,
-      "sha256": "e5cffb38e8d149ada6f20c526b8e14caf9308bfffef671dfdb95e085e59ff827"
+      "bytes": 2157405,
+      "count": 223271,
+      "input_count": 223271,
+      "sha256": "cd4352160f6636b70fc6ae64a995d8fad094697e418bdab756f7cf202272092e"
     },
     "social-direct.yaml": {
       "behavior": "classical",
@@ -243,8 +243,8 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt"
     },
     "reject.yaml": {
-      "count": 222902,
-      "sha256": "b132456c6d5933447a73616c3e10ddcc512fc58153e7eeaca1bb675a61769021",
+      "count": 223271,
+      "sha256": "f7f307702d990d81502a3e5acede7b39010661c3f462537cb3e249bc75e54909",
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt"
     },
     "social.yaml": {
